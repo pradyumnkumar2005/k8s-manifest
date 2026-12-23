@@ -1,7 +1,9 @@
 apiVersion: v1
 kind: Pod
 metadata:
-  name: myapp
+  name: myapp 
+  labels: 
+    app: nodeport
 spec:
   containers:
     - name: myapp
