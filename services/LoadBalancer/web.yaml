@@ -1,0 +1,25 @@
+apiVersion: v1
+kind: pod
+metadata:
+  name: LB-pod
+  labels:
+    key: lb
+spec:
+  containers:
+    - name: web-container
+      image: mayurpandit25/ecommerce-cartify:v2.0
+      ports:
+        - containerPort: 80
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: LB-svc
+spec:
+  type: LoadBalancer
+  selector:
+    key: lb
+  ports:
+    - port: 80
+      targetPort: 80
+      
