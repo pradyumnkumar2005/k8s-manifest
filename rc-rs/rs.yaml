@@ -1,0 +1,19 @@
+apiVersion: app/v1
+kind: ReplicaSet
+metadata:
+  name: my-rs
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: rs
+  template:
+    metadata:
+      labels:
+        app: rs
+    spec:
+      containers:
+      - name: nginx-container
+        image: nginx
+        ports:
+          - containerPort: 80
