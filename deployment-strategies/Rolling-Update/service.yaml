@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+mwtadata: 
+  name: r-u-svc
+spec:
+  type: NodePort
+  selecter:
+    key: rolling-update
+  ports: 
+    - port: 80
+      targetPort: 80
+      nodePort: 30000
+    

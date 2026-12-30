@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: recreate-deployment
+spec:
+  replicas: 10
+  selector:
+    matchLabels:
+      key: recreate
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      labels:
+        key: recreate
+    spec:
+      containers:
+        - name: e-commerce
+          image: mayurpandit25/ecommerce-cartify:v1.0
+          ports:
+            - containerPort: 80
