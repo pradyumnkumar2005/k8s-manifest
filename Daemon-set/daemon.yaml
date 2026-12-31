@@ -11,7 +11,7 @@ spec:
       labels:
         key: demonset
     spec:
-      contaoners::
+      contaoners:
         - name: nginx-container
           image: nginx
           ports:
